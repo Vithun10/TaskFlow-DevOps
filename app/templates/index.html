@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Task Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #253047;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            color: #243b64;
+        }
+
+        .subtitle {
+            color: #7b8495;
+            margin-bottom: 25px;
+        }
+
+        .task-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #dce1e9;
+            border-radius: 8px;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 15px;
+            cursor: pointer;
+            color: white;
+            background: #315bba;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #9ba3af;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        .empty {
+            text-align: center;
+            color: #929aaa;
+            padding: 25px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #9ba3af;
+            font-size: 12px;
+        }
+
+        @media(max-width: 480px) {
+            .task {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TaskFlow</h1>
+    <p class="subtitle">Simple task management, made productive.</p>
+
+    <form class="task-form" action="/add" method="POST">
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter a new task..."
+            maxlength="200"
+            required
+        >
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h3>Your Tasks</h3>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+        <div class="task">
+
+            <span class="{{ 'completed' if task['completed'] else '' }}">
+                {{ task['title'] }}
+            </span>
+
+            <div class="actions">
+
+                {% if not task['completed'] %}
+                <form action="/complete/{{ task['id'] }}" method="POST">
+                    <button type="submit">Complete</button>
+                </form>
+                {% endif %}
+
+                <form action="/delete/{{ task['id'] }}" method="POST">
+                    <button class="delete" type="submit">Delete</button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No tasks yet. Add your first task!
+        </div>
+
+    {% endif %}
+
+    <div class="footer">
+        TaskFlow | DevOps Mini Project
+    </div>
+
+</div>
+
+</body>
+</html>
